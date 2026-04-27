@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>KG Pipeline Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="bg-shapes"></div>
+    <main class="page">
+      <header class="hero">
+        <div class="hero-top">
+          <div>
+            <p class="eyebrow">KG Pipeline</p>
+            <h1>Studio</h1>
+          </div>
+          <button class="btn ghost" id="theme-toggle" type="button">
+            Dark mode
+          </button>
+        </div>
+        <p class="hero-copy">
+          Run text or image inputs through the full pipeline and inspect
+          generated JSON outputs by phase.
+        </p>
+      </header>
+
+      <section class="panel input-panel">
+        <form id="run-form" class="stack" enctype="multipart/form-data">
+          <div class="input-header">
+            <h2>Input</h2>
+            <div class="llm-controls">
+              <div class="field-grid">
+                <label class="field">
+                  <span>LLM provider</span>
+                  <select class="pill-select" id="llm-provider" name="llm_provider">
+                    <option value="Gemini" {% if llm_provider == "Gemini" %}selected{% endif %}>
+                      Google
+                    </option>
+                    <option value="OpenAI" {% if llm_provider == "OpenAI" %}selected{% endif %}>
+                      OpenAI
+                    </option>
+                  </select>
+                </label>
+                <label class="field">
+                  <span>Text model</span>
+                  <select class="pill-select" id="llm-text-model" name="llm_text_model">
+                    {% for provider, models in llm_text_models.items() %}
+                      {% for model in models %}
+                        <option
+                          value="{{ model }}"
+                          data-provider="{{ provider }}"
+                          {% if model == llm_text_model %}selected{% endif %}
+                        >
+                          {{ model }}
+                        </option>
+                      {% endfor %}
+                    {% endfor %}
+                  </select>
+                </label>
+                <label class="field" id="vision-model-field">
+                  <span>Vision model</span>
+                  <select class="pill-select" id="llm-vision-model" name="llm_vision_model">
+                    {% for provider, models in llm_vision_models.items() %}
+                      {% for model in models %}
+                        <option
+                          value="{{ model }}"
+                          data-provider="{{ provider }}"
+                          {% if model == llm_vision_model %}selected{% endif %}
+                        >
+                          {{ model }}
+                        </option>
+                      {% endfor %}
+                    {% endfor %}
+                  </select>
+                </label>
+              </div>
+            </div>
+          </div>
+          <div class="radio-group">
+            <label class="radio-pill">
+              <input type="radio" name="modality" value="text" checked />
+              <span>Text</span>
+            </label>
+            <label class="radio-pill">
+              <input type="radio" name="modality" value="image" />
+              <span>Image</span>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Text input</span>
+            <textarea
+              id="text-input"
+              name="text_input"
+              rows="6"
+              placeholder="Paste or type your scenario description..."
+            ></textarea>
+          </label>
+
+          <label class="field file-field">
+            <span>Or choose a text file (.txt)</span>
+            <input id="text-file" type="file" name="text_file" accept=".txt" />
+          </label>
+
+          <label class="field file-field">
+            <span>Image file</span>
+            <input
+              id="image-file"
+              type="file"
+              name="image_file"
+              accept=".png,.jpg,.jpeg,.webp"
+              disabled
+            />
+          </label>
+
+          <label class="checkbox-field">
+            <input
+              id="replace-extended-ontology"
+              type="checkbox"
+              name="replace_extended_ontology"
+            />
+            <span>Replace Extended Ontology</span>
+          </label>
+
+          <button class="btn primary" type="submit" id="run-btn">
+            Run pipeline
+          </button>
+          <p class="helper" id="run-status">Ready.</p>
+          <div class="progress">
+            <div class="progress-bar" id="progress-bar"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel results-panel">
+        <div class="results-header">
+          <h2>Results</h2>
+          <div class="results-actions">
+            <label class="checkbox-field small">
+              <input id="show-debug" type="checkbox" />
+              <span>Show debug files</span>
+            </label>
+            <button class="btn ghost" id="refresh-runs" type="button">
+              Refresh runs
+            </button>
+          </div>
+        </div>
+        <div class="results-grid">
+          <div class="results-card">
+            <label class="field">
+              <span>Run ID</span>
+              <select id="run-select"></select>
+            </label>
+            <div class="file-list" id="file-list"></div>
+          </div>
+          <div class="results-card">
+            <div class="json-header">
+              <h3 id="json-title">JSON Viewer</h3>
+              <div class="json-actions">
+                <button class="btn ghost hidden" id="open-protege" type="button">
+                  View in Protege
+                </button>
+                <button class="btn ghost hidden" id="open-protege-core" type="button">
+                  View core in Protege
+                </button>
+                <button class="btn ghost hidden" id="replace-core" type="button">
+                  Replace core
+                </button>
+                <button class="btn ghost hidden" id="open-graphdb" type="button">
+                  Load in GraphDB
+                </button>
+                <button class="btn ghost hidden" id="download-file" type="button">
+                  Download
+                </button>
+                <button class="btn ghost" id="copy-json" type="button">
+                  Copy
+                </button>
+              </div>
+            </div>
+            <pre id="json-viewer" class="json-viewer">Select a file to view its JSON.</pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div class="modal" id="done-modal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Pipeline completed</h3>
+        <p>View results in the panel below.</p>
+        <button class="btn primary" id="close-modal" type="button">
+          Got it
+        </button>
+      </div>
+    </div>
+
+    <div class="modal" id="error-modal" aria-hidden="true">
+      <div class="modal-card">
+        <h3>Pipeline error</h3>
+        <p id="error-message">An error occurred.</p>
+        <button class="btn primary" id="close-error-modal" type="button">
+          Ok
+        </button>
+      </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

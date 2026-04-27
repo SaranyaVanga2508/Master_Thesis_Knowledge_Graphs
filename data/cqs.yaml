@@ -1,0 +1,60 @@
+cqs:
+  - id: CQ1
+    text: "Which actor or mobile object (e.g., forklift, pallet jack, trolley, or AGV) transports which physical object (e.g., pallet, box, or item)?"
+
+  - id: CQ2
+    text: "From which location (e.g., zone, aisle, or shelf level) to which location is a physical object transported?"
+
+  - id: CQ3
+    text: "Which transport process is responsible for moving a physical object?"
+
+  - id: CQ4
+    text: "Which actor performs and operates which transport or movement process?"
+
+  - id: CQ5
+    text: "Which physical objects are currently in transit?"
+
+  - id: CQ6
+    text: "Which physical objects (items, boxes, or pallets) are stored in which location (shelf, shelf level, bin, rack, zone, or warehouse)?"
+
+  - id: CQ7
+    text: "Which locations (zones, aisles, or areas) contain which storage equipment such as shelves, racks, or bins?"
+
+  - id: CQ8
+    text: "Which physical objects (pallets, boxes, or items) belong to which shipment?"
+
+  - id: CQ9
+    text: "Where is a specific physical object (item, box, or pallet) currently located or placed on a storage location or equipment?"
+
+  - id: CQ10
+    text: "Which physical objects are adjacent to other physical objects or storage equipment (such as shelves, racks, or bins)?"
+
+  - id: CQ11
+    text: "Which physical objects are positioned on top of or beneath other physical objects?"
+
+  - id: CQ12
+    text: "Which physical objects are in front of or behind other physical objects?"
+
+  - id: CQ13
+    text: "Which physical objects are to the left or right of other entities?"
+
+  - id: CQ14
+    text: "Which tasks are assigned to which actors (workers or robots)?"
+
+  - id: CQ15
+    text: "Which actor performs which task or process?"
+
+  - id: CQ16
+    text: "Which actor loads, unloads, or places physical objects (pallets or boxes) onto shelves, racks, or other locations?"
+
+  - id: CQ17
+    text: "Which actor inspects which physical object or equipment?"
+
+  - id: CQ18
+    text: "Which paths or aisles connect which locations or zones within the warehouse?"
+
+  - id: CQ19
+    text: "Which mobile objects (AGVs, forklifts, pallet jacks, or trolleys) use and operate on which paths or aisles for navigation?"
+
+  - id: CQ20
+    text: "Which mobile objects (AGVs or forklifts) require charging or maintenance, and at which charging station are they parked or serviced?"

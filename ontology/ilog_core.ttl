@@ -1,0 +1,535 @@
+@prefix : <http://www.ias.uni-stuttgart.de/ilog#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ilog: <http://www.ias.uni-stuttgart.de/ilog#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://www.ias.uni-stuttgart.de/ilog#> .
+
+<http://www.ias.uni-stuttgart.de/ilog> rdf:type owl:Ontology ;
+                                        rdfs:comment "Core ontology for describing intralogistics environments, created by extending a manually defined seed ontology with validated ontology modules generated from competency questions and curated through automated validation and manual correction."@en ;
+                                        rdfs:label "Intralogistics Core Ontology"@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://www.ias.uni-stuttgart.de/ilog#assignedTo
+ilog:assignedTo rdf:type owl:ObjectProperty ;
+                rdfs:domain ilog:Process ;
+                rdfs:range ilog:Actor ;
+                rdfs:comment "Relates a process or task to the actor responsible for its execution." ;
+                rdfs:label "assigned to"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#behind
+ilog:behind rdf:type owl:ObjectProperty ,
+                     owl:TransitiveProperty ;
+            rdfs:domain ilog:PhysicalObject ;
+            rdfs:range ilog:PhysicalObject ;
+            rdfs:comment "A spatial relation indicating that one physical object is positioned directly after another."@en ;
+            rdfs:label "behind"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#belongsToShipment
+ilog:belongsToShipment rdf:type owl:ObjectProperty ;
+                       rdfs:domain ilog:PhysicalObject ;
+                       rdfs:range ilog:Shipment ;
+                       rdfs:comment "Relates a physical object, such as an item, box, or pallet, to the shipment it is a part of." ;
+                       rdfs:label "belongs to shipment"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#beneath
+ilog:beneath rdf:type owl:ObjectProperty ,
+                      owl:TransitiveProperty ;
+             rdfs:domain ilog:PhysicalObject ;
+             rdfs:range ilog:PhysicalObject ;
+             rdfs:comment "Relates a physical object to another physical object it is positioned directly beneath." ;
+             rdfs:label "beneath"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#connects
+ilog:connects rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:Path ;
+              rdfs:range ilog:Location ;
+              rdfs:comment "Relates a path or aisle to a location or zone that it provides access to."@en ;
+              rdfs:label "connects"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#contains
+ilog:contains rdf:type owl:ObjectProperty ,
+                       owl:TransitiveProperty ;
+              rdfs:domain [ a owl:Class ;
+                            owl:unionOf ( ilog:Location ilog:PhysicalObject )
+                          ] ;
+              rdfs:range ilog:PhysicalObject ;
+              rdfs:comment "Relates a location to a physical object that is situated within its boundaries." ;
+              rdfs:label "contains"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#handles
+ilog:handles rdf:type owl:ObjectProperty ;
+             rdfs:domain ilog:Actor ;
+             rdfs:range ilog:PhysicalObject ;
+             rdfs:comment "Relates an actor to a physical object that it loads, unloads, or otherwise manipulates." ;
+             rdfs:label "handles"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#hasDestination
+ilog:hasDestination rdf:type owl:ObjectProperty ;
+                    rdfs:domain ilog:Entity ;
+                    rdfs:range ilog:Location ;
+                    rdfs:comment "Relates a process to its ending location." ;
+                    rdfs:label "has destination"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#hasOrigin
+ilog:hasOrigin rdf:type owl:ObjectProperty ;
+               rdfs:domain ilog:Entity ;
+               rdfs:range ilog:Location ;
+               rdfs:comment "Relates a process to its starting location." ;
+               rdfs:label "has origin"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#inFrontOf
+ilog:inFrontOf rdf:type owl:ObjectProperty ,
+                        owl:TransitiveProperty ;
+               rdfs:domain ilog:PhysicalObject ;
+               rdfs:range ilog:PhysicalObject ;
+               rdfs:comment "A spatial relation indicating that one physical object is positioned directly before another."@en ;
+               rdfs:label "in front of"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#inspects
+ilog:inspects rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:Actor ;
+              rdfs:range ilog:PhysicalObject ;
+              rdfs:comment "Relates an actor to a physical object or equipment that they are examining or checking." ;
+              rdfs:label "inspects"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#interactsWith
+ilog:interactsWith rdf:type owl:ObjectProperty ,
+                            owl:SymmetricProperty ;
+                   rdfs:domain ilog:Entity ;
+                   rdfs:range ilog:Entity ;
+                   rdfs:comment "Generic interaction relation between entities (symmetric)." ;
+                   rdfs:label "interacts with"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#isAdjacentTo
+ilog:isAdjacentTo rdf:type owl:ObjectProperty ,
+                           owl:SymmetricProperty ;
+                  rdfs:domain ilog:PhysicalObject ;
+                  rdfs:range ilog:PhysicalObject ;
+                  rdfs:comment "A spatial relation indicating that one physical object is next to another without any intermediate objects." ;
+                  rdfs:label "is adjacent to"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#isLeftOf
+ilog:isLeftOf rdf:type owl:ObjectProperty ,
+                       owl:TransitiveProperty ;
+              rdfs:domain ilog:PhysicalObject ;
+              rdfs:range ilog:Entity ;
+              rdfs:comment "A spatial relation indicating that one entity is positioned to the left of another entity from a specific frame of reference."@en ;
+              rdfs:label "is left of"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#isRightOf
+ilog:isRightOf rdf:type owl:ObjectProperty ,
+                        owl:TransitiveProperty ;
+               rdfs:domain ilog:PhysicalObject ;
+               rdfs:range ilog:Entity ;
+               rdfs:comment "A spatial relation indicating that one entity is positioned to the right of another entity from a specific frame of reference."@en ;
+               rdfs:label "is right of"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#locatedIn
+ilog:locatedIn rdf:type owl:ObjectProperty ,
+                        owl:TransitiveProperty ;
+               rdfs:domain [ a owl:Class ;
+                             owl:unionOf ( ilog:Entity ilog:PhysicalObject )
+                           ] ;
+               rdfs:range [ a owl:Class ;
+                            owl:unionOf ( ilog:Entity ilog:Location )
+                          ] ;
+               rdfs:comment "Spatial relation assigning entities to locations." ;
+               rdfs:label "located in"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#moves
+ilog:moves rdf:type owl:ObjectProperty ;
+           rdfs:domain ilog:Process ;
+           rdfs:range ilog:PhysicalObject ;
+           rdfs:comment "Relates a process to the physical object that is being moved." ;
+           rdfs:label "moves"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#occursAt
+ilog:occursAt rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:Process ;
+              rdfs:range ilog:Location ;
+              rdfs:comment "Relates a process to the location where it is performed." ;
+              rdfs:label "occurs at"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#onTopOf
+ilog:onTopOf rdf:type owl:ObjectProperty ,
+                      owl:TransitiveProperty ;
+             rdfs:domain ilog:PhysicalObject ;
+             rdfs:range ilog:PhysicalObject ;
+             rdfs:comment "Relates a physical object to another physical object it is positioned directly on top of." ;
+             rdfs:label "on top of"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#operates
+ilog:operates rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:Actor ;
+              rdfs:range ilog:PhysicalObject ;
+              rdfs:comment "Relates an actor to a physical object that the actor controls or uses." ;
+              rdfs:label "operates"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#parkedAt
+ilog:parkedAt rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:MobileObject ;
+              rdfs:range ilog:Location ;
+              rdfs:comment "Relates a mobile object to the specific location where it is currently stationary." ;
+              rdfs:label "parked at"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#partOf
+ilog:partOf rdf:type owl:ObjectProperty ,
+                     owl:TransitiveProperty ;
+            rdfs:domain [ a owl:Class ;
+                          owl:unionOf ( ilog:Entity ilog:Location )
+                        ] ;
+            rdfs:range [ a owl:Class ;
+                         owl:unionOf ( ilog:Entity ilog:Location )
+                       ] ;
+            rdfs:comment "Structural containment relation (transitive)." ;
+            rdfs:label "part of"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#performedBy
+ilog:performedBy rdf:type owl:ObjectProperty ;
+                 rdfs:domain ilog:Process ;
+                 rdfs:range ilog:Actor ;
+                 rdfs:comment "Relates a process to the actor that performs it."@en ;
+                 rdfs:label "performed by"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#performs
+ilog:performs rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:Actor ;
+              rdfs:range ilog:Process ;
+              rdfs:comment "Relates an actor to a process or task that the actor executes." ;
+              rdfs:label "performs"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#requires
+ilog:requires rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:MobileObject ;
+              rdfs:range ilog:Process ;
+              rdfs:comment "Relates a mobile object to a process, such as charging or maintenance, that it needs." ;
+              rdfs:label "requires"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#storedIn
+ilog:storedIn rdf:type owl:ObjectProperty ;
+              rdfs:domain ilog:PhysicalObject ;
+              rdfs:range ilog:Location ;
+              rdfs:comment "Relates a physical object to the location where it is currently stored." ;
+              rdfs:label "stored in"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#transports
+ilog:transports rdf:type owl:ObjectProperty ;
+                rdfs:domain [ a owl:Class ;
+                              owl:unionOf ( ilog:Actor ilog:MobileObject )
+                            ] ;
+                rdfs:range ilog:PhysicalObject ;
+                rdfs:comment "Relates an actor to a physical object it is currently moving." ;
+                rdfs:label "transports"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#uses
+ilog:uses rdf:type owl:ObjectProperty ;
+          rdfs:domain ilog:Entity ;
+          rdfs:range [ a owl:Class ;
+                       owl:unionOf ( ilog:Location ilog:PhysicalObject )
+                     ] ;
+          rdfs:comment "Relates a mobile object to a path or aisle it uses for navigation." ;
+          rdfs:label "uses"@en .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://www.ias.uni-stuttgart.de/ilog#AGV
+ilog:AGV rdf:type owl:Class ;
+         rdfs:subClassOf ilog:Actor ,
+                         ilog:MobileObject ;
+         rdfs:comment "An autonomous mobile robot used for transporting materials within a warehouse." ;
+         rdfs:label "AGV"@en ,
+                    "Automated Guided Vehicle"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Actor
+ilog:Actor rdf:type owl:Class ;
+           rdfs:subClassOf ilog:Entity ;
+           rdfs:comment "Active agents such as operators, robots, AGVs." ;
+           rdfs:label "Actor"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Aisle
+ilog:Aisle rdf:type owl:Class ;
+           rdfs:subClassOf ilog:Location ;
+           rdfs:comment "A specific type of path, typically a clear passage between rows of shelves or racks."@en ;
+           rdfs:label "Aisle"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Bin
+ilog:Bin rdf:type owl:Class ;
+         rdfs:subClassOf ilog:StorageEquipment ;
+         rdfs:comment "A container used for storing, transporting, or organizing items within a warehouse." ;
+         rdfs:label "Bin"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Box
+ilog:Box rdf:type owl:Class ;
+         rdfs:subClassOf ilog:PhysicalObject ;
+         rdfs:comment "A container, typically cuboid, used for the storage or transportation of its contents." ;
+         rdfs:label "Box"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Charging
+ilog:Charging rdf:type owl:Class ;
+              rdfs:subClassOf ilog:Process ;
+              rdfs:comment "The process of replenishing the energy of a mobile object's power source." ;
+              rdfs:label "Charging"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#ChargingStation
+ilog:ChargingStation rdf:type owl:Class ;
+                     rdfs:subClassOf ilog:Location ;
+                     rdfs:comment "A designated location equipped to recharge the power source of mobile objects." ;
+                     rdfs:label "Charging Station"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#DomainConcept
+ilog:DomainConcept rdf:type owl:Class ;
+                   rdfs:comment "Layer 1 (Domain Layer): All intralogistics concepts. This layer forms the core ontology." ;
+                   rdfs:label "Domain Concept"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Entity
+ilog:Entity rdf:type owl:Class ;
+            rdfs:subClassOf ilog:DomainConcept ;
+            rdfs:comment "Root class of all intralogistics domain entities. Entire domain layer inherits from here." ;
+            rdfs:label "Entity"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Equipment
+ilog:Equipment rdf:type owl:Class ;
+               rdfs:subClassOf ilog:PhysicalObject ;
+               rdfs:comment "A set of tools, machinery, or other durable items used for a particular purpose within the warehouse." ;
+               rdfs:label "Equipment"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Forklift
+ilog:Forklift rdf:type owl:Class ;
+              rdfs:subClassOf ilog:MobileObject ;
+              rdfs:comment "A powered industrial truck used to lift and move materials over short distances." ;
+              rdfs:label "Forklift"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Item
+ilog:Item rdf:type owl:Class ;
+          rdfs:subClassOf ilog:PhysicalObject ;
+          rdfs:comment "A distinct article or unit of stock, which can be a product, part, or material." ;
+          rdfs:label "Item"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Location
+ilog:Location rdf:type owl:Class ;
+              rdfs:subClassOf ilog:Entity ;
+              owl:disjointWith ilog:Process ;
+              rdfs:comment "Spatial concepts such as zones, storage locations, racks, areas." ;
+              rdfs:label "Location"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Maintenance
+ilog:Maintenance rdf:type owl:Class ;
+                 rdfs:subClassOf ilog:Process ;
+                 rdfs:comment "The process of servicing, repairing, or performing preventative checks on an entity." ;
+                 rdfs:label "Maintenance"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#MiscConcept
+ilog:MiscConcept rdf:type owl:Class ;
+                 rdfs:comment "Layer 2 (Misc Layer): External, unexpected, or environment-dependent concepts added during ontology extension." ;
+                 rdfs:label "Miscellaneous Concept"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#MobileObject
+ilog:MobileObject rdf:type owl:Class ;
+                  rdfs:subClassOf ilog:PhysicalObject ;
+                  rdfs:comment "Any movable object, e.g., forklifts, AGVs, AMRs, pallets being transported." ;
+                  rdfs:label "Mobile Object"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Pallet
+ilog:Pallet rdf:type owl:Class ;
+            rdfs:subClassOf ilog:PhysicalObject ;
+            rdfs:comment "A flat transport structure that supports goods in a stable fashion while being lifted." ;
+            rdfs:label "Pallet"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#PalletJack
+ilog:PalletJack rdf:type owl:Class ;
+                rdfs:subClassOf ilog:MobileObject ;
+                rdfs:comment "A tool used to lift and move pallets, also known as a pallet truck." ;
+                rdfs:label "Pallet Jack"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Path
+ilog:Path rdf:type owl:Class ;
+          rdfs:subClassOf ilog:Location ;
+          rdfs:comment "A defined route or way for movement within a warehouse, connecting different locations."@en ;
+          rdfs:label "Path"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#PhysicalObject
+ilog:PhysicalObject rdf:type owl:Class ;
+                    rdfs:subClassOf ilog:Entity ;
+                    owl:disjointWith ilog:Process ;
+                    rdfs:comment "Any tangible object in the warehouse, e.g., pallets, shelves, racks." ;
+                    rdfs:label "Physical Object"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#PickingTask
+ilog:PickingTask rdf:type owl:Class ;
+                 rdfs:subClassOf ilog:Task ;
+                 rdfs:comment "A task that involves retrieving specific items from storage locations." ;
+                 rdfs:label "Picking Task"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Process
+ilog:Process rdf:type owl:Class ;
+             rdfs:subClassOf ilog:Entity ;
+             rdfs:comment "Actions or activities, e.g., transporting, loading, unloading." ;
+             rdfs:label "Process"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Rack
+ilog:Rack rdf:type owl:Class ;
+          rdfs:subClassOf ilog:Location ,
+                          ilog:StorageEquipment ;
+          rdfs:comment "A framework, typically with shelves or bars, used for storing materials or items." ;
+          rdfs:label "Rack"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Robot
+ilog:Robot rdf:type owl:Class ;
+           rdfs:subClassOf ilog:Actor ,
+                           ilog:MobileObject ;
+           rdfs:comment "An autonomous or semi-autonomous machine capable of performing tasks and moving within the warehouse." ;
+           rdfs:label "Robot"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Shelf
+ilog:Shelf rdf:type owl:Class ;
+           rdfs:subClassOf ilog:Location ,
+                           ilog:StorageEquipment ;
+           rdfs:comment "A flat horizontal surface used for storing items, typically part of a larger storage unit like a rack." ;
+           rdfs:label "Shelf"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#ShelfLevel
+ilog:ShelfLevel rdf:type owl:Class ;
+                rdfs:subClassOf ilog:Location ;
+                rdfs:comment "A specific horizontal level within a shelving or racking unit used for storage." ;
+                rdfs:label "Shelf Level"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Shipment
+ilog:Shipment rdf:type owl:Class ;
+              rdfs:subClassOf ilog:Process ;
+              rdfs:comment "A collection of goods grouped together for dispatch or transport as a single consignment." ;
+              rdfs:label "Shipment"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#StorageArea
+ilog:StorageArea rdf:type owl:Class ;
+                 rdfs:subClassOf ilog:Location ;
+                 rdfs:comment "A general location within a warehouse designated for the storage of goods." ;
+                 rdfs:label "Storage Area"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#StorageEquipment
+ilog:StorageEquipment rdf:type owl:Class ;
+                      rdfs:subClassOf ilog:PhysicalObject ;
+                      rdfs:comment "A physical object designed for storing items, such as racks, shelves, or bins." ;
+                      rdfs:label "Storage Equipment"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#StorageLocation
+ilog:StorageLocation rdf:type owl:Class ;
+                     rdfs:subClassOf ilog:Location ;
+                     rdfs:comment "A designated area or space within a warehouse where goods are stored, such as a bin or a slot." ;
+                     rdfs:label "Storage Location"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Task
+ilog:Task rdf:type owl:Class ;
+          rdfs:subClassOf ilog:Process ;
+          rdfs:comment "A specific unit of work or activity to be performed within the warehouse." ;
+          rdfs:label "Task"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Transport
+ilog:Transport rdf:type owl:Class ;
+               rdfs:subClassOf ilog:Process ;
+               rdfs:comment "The process of moving a physical object from an origin to a destination location." ;
+               rdfs:label "Transport"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#TransportTask
+ilog:TransportTask rdf:type owl:Class ;
+                   rdfs:subClassOf ilog:Task ;
+                   rdfs:comment "A task that involves moving items or goods from one location to another within the warehouse." ;
+                   rdfs:label "Transport Task"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Trolley
+ilog:Trolley rdf:type owl:Class ;
+             rdfs:subClassOf ilog:MobileObject ;
+             rdfs:comment "A small vehicle with wheels, pushed or pulled by hand, used for transporting goods." ;
+             rdfs:label "Trolley"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Warehouse
+ilog:Warehouse rdf:type owl:Class ;
+               rdfs:subClassOf ilog:Location ;
+               rdfs:comment "A large building where raw materials or manufactured goods are stored." ;
+               rdfs:label "Warehouse"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Worker
+ilog:Worker rdf:type owl:Class ;
+            rdfs:subClassOf ilog:Actor ;
+            rdfs:comment "A human operator or employee who performs tasks within the warehouse." ;
+            rdfs:label "Worker"@en .
+
+
+###  http://www.ias.uni-stuttgart.de/ilog#Zone
+ilog:Zone rdf:type owl:Class ;
+          rdfs:subClassOf ilog:Location ;
+          rdfs:comment "A designated area within a warehouse for specific purposes, such as storage, picking, or staging."@en ;
+          rdfs:label "Zone"@en .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
