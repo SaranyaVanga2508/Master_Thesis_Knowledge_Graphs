@@ -291,7 +291,7 @@ Each run is stored under `outputs/kg_runs/<run_id>/`.
 ## Author
 | Name | Contact |
 |---|---|
-| Saranya Vanga | st185587@stud.uni-stuttgart.de |
+| Saranya Vanga | vangasaranya1289@gmail.com |
 
 ## License
 Closed-source: for academic and research use under the University of Stuttgart.
